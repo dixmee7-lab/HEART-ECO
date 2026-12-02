@@ -1,0 +1,39 @@
+{
+  "Logistic Regression": {
+    "best_params": {
+      "C": 8.483428982440726
+    },
+    "best_auroc": 0.8327
+  },
+  "XGBoost": {
+    "best_params": {
+      "learning_rate": 0.01,
+      "max_depth": 2,
+      "n_estimators": 300
+    },
+    "best_auroc": 0.8272
+  },
+  "CatBoost": {
+    "best_params": {
+      "depth": 4,
+      "iterations": 200,
+      "learning_rate": 0.02
+    },
+    "best_auroc": 0.8308
+  },
+  "Random Forest": {
+    "best_params": {
+      "max_depth": 4,
+      "min_samples_leaf": 3,
+      "n_estimators": 200
+    },
+    "best_auroc": 0.8377
+  },
+  "EBM": {
+    "best_params": {
+      "learning_rate": 0.05,
+      "max_bins": 128
+    },
+    "best_auroc": 0.8278
+  }
+}
