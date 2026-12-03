@@ -51,7 +51,7 @@ def summ(rows):
             "순절감액": float(np.mean([r["net"] for r in rows])),
             "100명당_위음성": float(np.mean([r["fn_per100"] for r in rows])),
             "평균_평가분모": float(np.mean([r["n"] for r in rows])), "평균_평가질환자": float(np.mean([r["dis"] for r in rows])),
-            "고른_컷오프": sorted({round(float(r["t"]), 6) for r in rows})}
+            "고른_컷오프": [round(t, 6) if np.isfinite(t) else "전원 조영술" for t in sorted({float(r["t"]) for r in rows})]}
 
 
 def ev(sc, idx, t):
@@ -79,7 +79,7 @@ for gname, mask in groups.items():
 # 점수 고유값 가운데 반올림하면 값이 커지는 값(그 값 자체가 생략 쪽으로 넘어가 '그 값 미만만 생략'을 만들 수 없음)
 out["반올림으로_커지는_점수값"] = {rn: [round(float(v), 6) for v in np.unique(sc) if np.round(v, 4) > v] for rn, sc in rules.items()}
 
-json.dump(out, open(os.path.join(RES, "v7_review6.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(RES, "v7_review6.json"), "w"), ensure_ascii=False, indent=1, allow_nan=False)
 for gname in groups:
     g = out[gname]; print(f"\n== {gname} n={g['n']} 질환 {g['질환자']} ({g['질환자비율(%)']:.2f}%)")
     for rn in rules:
